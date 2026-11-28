@@ -6,6 +6,7 @@ interface Project {
   description: string;
   href: string;
   image: string;
+  locked?: boolean;
 }
 
 const projects: Project[] = [
@@ -34,10 +35,66 @@ const projects: Project[] = [
     image: "/himnos.png",
   },
   {
+    name: "Adviento en casa",
+    description: "Oración de la corona de Adviento, domingo a domingo",
+    href: "https://adviento.aeterna.network/",
+    image: "/adviento.jpg",
+  },
+  {
+    name: "O Come, O Come, Emmanuel",
+    description: "El himno de Adviento con la letra que acompaña el canto",
+    href: "https://emmanuel.aeterna.network/",
+    image: "/emmanuel.jpg",
+    locked: true,
+  },
+  {
+    name: "Aeterna Films",
+    description: "Experimentos en video: fe, esperanza, realidad",
+    href: "https://films.aeterna.network/",
+    image: "/films.jpg",
+  },
+  {
     name: "Relics of Legend",
     description: "Reliquias católicas famosas: historia, leyenda y dónde encontrarlas",
     href: "https://relics-of-legend.vercel.app/",
     image: "/relics.png",
+  },
+  {
+    name: "Cathedral in the Fields",
+    description: "Una catedral gótica para recorrer en el navegador",
+    href: "https://world.aeterna.network/",
+    image: "/world.jpg",
+  },
+  {
+    name: "Vows of Stone",
+    description: "Juego de estrategia: un abad en la cristiandad medieval",
+    href: "https://vows.aeterna.network/",
+    image: "/vows.jpg",
+    locked: true,
+  },
+  {
+    name: "IAPPF",
+    description: "Índice de prosperidad y formación familiar de Costa Rica",
+    href: "https://ipf.aeterna.network/",
+    image: "/ipf.jpg",
+  },
+  {
+    name: "Robotics Quest",
+    description: "Seis meses para construir un robot, paso a paso",
+    href: "https://robotics.aeterna.network/",
+    image: "/robotics.jpg",
+  },
+  {
+    name: "Leer",
+    description: "Aprender a leer en español",
+    href: "https://leer.aeterna.network/",
+    image: "/leer.jpg",
+  },
+  {
+    name: "Juegos de Alana",
+    description: "Juegos para niños pequeños",
+    href: "https://juegos.aeterna.network/",
+    image: "/juegos.jpg",
   },
 ];
 
@@ -45,7 +102,7 @@ export default function Home() {
   // Create array with projects and empty placeholders
   const gridItems = [
     ...projects,
-    ...Array(1).fill(null), // 1 empty placeholder → clean 2×3 grid
+    ...Array((3 - (projects.length % 3)) % 3).fill(null), // pad the last row of the 3-column grid
   ];
 
   return (
@@ -102,6 +159,11 @@ export default function Home() {
                     <p className="text-gray-600 text-sm">
                       {project.description}
                     </p>
+                    {project.locked && (
+                      <p className="mt-2 text-xs uppercase tracking-widest text-gray-400">
+                        Con clave
+                      </p>
+                    )}
                   </div>
                 </div>
               </Link>
